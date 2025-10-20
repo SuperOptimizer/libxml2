@@ -598,11 +598,20 @@ configure_file(
 
 ## xml2-config script
 
-install_data(
-    'xml2-config-meson',
+lib_flag = '--static'
+if get_option('default_library') == 'shared'
+    lib_flag = '--shared'
+endif
+
+xml2_config_data = configuration_data()
+xml2_config_data.set('libflag', lib_flag)
+configure_file(
+    input : 'xml2-config-meson.in',
+    output : 'xml2-config',
+    configuration : xml2_config_data,
+    install: true,
     install_dir: dir_bin,
     install_mode: 'rwxr-xr-x',
-    rename: 'xml2-config',
 )
 
 # summary
